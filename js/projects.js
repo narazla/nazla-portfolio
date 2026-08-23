@@ -132,7 +132,7 @@ const PROJECTS = [
       "rarely help here, since listings come from anywhere and rarely match what a student room needs or " +
       "what a student budget allows. Nestica keeps the whole marketplace inside the student circle, so " +
       "listings stay nearby, affordable, and relevant to the way students actually live.",
-    role: "Frontend Developer",
+    role: "Full-Stack Developer",
     tech: [
       "Laravel + PHP (Backend)",
       "Blade (Views & Templating)",
