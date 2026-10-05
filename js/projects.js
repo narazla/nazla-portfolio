@@ -12,6 +12,35 @@
    ========================================================= */
 
 const PROJECTS = [
+    {
+    slug: "qerity",
+    name: "Qerity",
+    tagline: "Verify before you trust.",
+    overview:
+      "Qerity is a mobile app that helps people verify suspicious loan-related content, fake transfer " +
+      "receipts, fabricated testimonials, and loan advertisements, before making a financial decision, " +
+      "a common entry point for illegal online lending scams in Indonesia. Instead of producing a single " +
+      "verdict, it runs independent on-device forensic checks, EXIF metadata inspection, Error Level " +
+      "Analysis, and perceptual-hash duplicate matching, alongside a lender legality check against OJK's " +
+      "official registry, then surfaces each signal with plain-language explanations rather than a binary " +
+      "real-or-fake answer. The project was built for HackNusa 2026, a national cybersecurity hackathon " +
+      "by Telkom University and Kaspersky, where it placed 1st nationally. As the team's full-stack " +
+      "developer, I built the app end-to-end, from the forensic analysis pipeline and OJK legality " +
+      "matching logic to the UI and Android release.",
+    role: "Full-Stack Developer",
+    tech: [
+      "Expo (React Native) + JavaScript",
+      "WebView + Canvas API (Error Level Analysis, Perceptual Hashing)",
+      "AsyncStorage (Local-Only Scan History)",
+      "EAS Build (Standalone Android APK)"
+    ],
+    year: "2026",
+    link: [
+      { label: "", url: "https://github.com/narazla/Qerity" }
+    ],
+    slides: ["01-mobile", "02-mobile", "03-mobile", "04-mobile"]
+  },
+  
   {
     slug: "kaloka",
     name: "Kaloka",
