@@ -1,82 +1,40 @@
-# Nazla Azzahra — Portfolio
+# Nazla Azzahra Portfolio
 
-Personal portfolio website showcasing selected software projects, built as a static site with vanilla HTML, JavaScript, and Tailwind CSS.
+Personal portfolio website: a ring binder that opens on scroll, a steel board of tech stack magnets, project folders with their own detail pages, and a receipt with contact links. Built as a static site with vanilla HTML, CSS, and JavaScript. No build step is needed for the current design.
 
-🔗 Live site: [nazlaazzahra.my.id](https://nazlaazzahra.my.id/)
+Live site: [nazlaazzahra.my.id](https://nazlaazzahra.my.id/)
 
-## Tech Stack
-
-- HTML + vanilla JavaScript
-- Tailwind CSS (compiled via Tailwind CLI)
-
-## Project Structure
+## Structure
 
 ```text
-nazla-portfolio/
-├── index.html              # Home page
-├── about.html               # About page
-├── project.html              # Project detail page (renders based on ?id=<slug>)
-├── input.css                  # Tailwind entry point
-├── dist/
-│   └── output.css              # Compiled Tailwind CSS
-├── js/
-│   ├── main.js                  # Home page animations/interactions
-│   ├── about.js                 # About page logic
-│   ├── project.js               # Renders project.html from projects.js data
-│   └── projects.js              # All project data (content, tech, links, slides)
-├── assets/
-│   ├── cover/                   # Cover images for the home page grid
-│   ├── project/<slug>/           # Per-project cover + screenshots
-│   ├── fonts/                    # Custom display/body fonts
-│   └── resume/                   # Downloadable resume (PDF)
-└── tailwind.config.js, postcss.config.js
+index.html               The whole site (home and project detail pages)
+css/site.css             All styles, grouped by section
+js/site.js               Project content, binder, dragging, detail pages, receipt
+js/icons.js              Tech logos
+assets/site/img/         Screenshots, lily, gems, rings, resume preview
+assets/site/tex/         Paper, steel, magnet, paperclip
+assets/site/font/        Gloock, Inter Tight, Nothing You Could Do
+assets/resume/           Resume PDF
+assets/og-image.png      Link preview image (1200 x 630)
+about.html, project.html Redirects, so old links keep working
 ```
 
-## Local Setup
+Files from the previous design (dist/, input.css, fonts/, assets/cover, assets/project, assets/stars, js/main.js, js/about.js, js/project.js, js/projects.js) are no longer used by the site.
 
-### Prerequisites
-
-- Node.js and npm
-- [VS Code Live Server extension](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) (recommended), or any static file server
-
-### Install dependencies
+## Run it locally
 
 ```bash
-npm install
+npx serve
 ```
 
-### Run Tailwind in watch mode
+## Common edits
 
-```bash
-npm run dev
-```
+- **Project text, links, or screenshots**: edit the `P` list in `js/site.js`. Each entry fills both the folder on the home page and its detail page (`/#id`).
+- **Tech stack**: edit `STACK` in `js/site.js`. Logos come from `js/icons.js`.
+- **Work, education, and intro text**: edit `index.html`.
+- **Resume**: replace `assets/resume/Nazla-Azzahra-Resume.pdf` and the preview image `assets/site/img/resume.webp`.
+- **Gems**: edit `GEM` in `js/site.js`. Each row is sprite, left %, top %, size, angle.
 
-This recompiles `dist/output.css` whenever a class is added or changed.
+## Deploy
 
-### Serve the site
-
-With VS Code Live Server: right-click `index.html` → **Open with Live Server**.
-
-Alternatively, using `serve`:
-
-```bash
-npx serve --no-clean-urls
-```
-
-> The `--no-clean-urls` flag is required — without it, query strings (e.g. `?id=<slug>`) used by `project.html` get stripped, breaking project detail pages.
-
-### Build for production
-
-```bash
-npm run build
-```
-
-## Adding a New Project
-
-1. Create a folder at `assets/project/<slug>/`.
-2. Add `cover.png` and screenshots (e.g. `01-web.png`, `02-mobile.png`).
-3. Add a matching cover image to `assets/cover/` for the home page grid.
-4. Add a new entry to the `PROJECTS` array in `js/projects.js`.
-5. Add a corresponding card in `index.html` under the `#works` section.
-
-Field details and image naming conventions are documented as comments in `js/projects.js`.
+Vercel deploys every push to `main`.
