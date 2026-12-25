@@ -150,7 +150,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:blo
 
 /* All works */
 #more{background:var(--wine);display:grid;place-items:center;padding:0 18px clamp(60px,7vw,110px)}
-#also .mid{display:grid;justify-items:center;gap:22px}
 #page .up{display:inline-block;font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px;padding:6px 0;margin-bottom:10px}
 #index{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);background:url(../assets/site/tex/paper2.jpg) 0 0/420px,#fff9e2;background-blend-mode:multiply}
 #index .list{padding:112px clamp(24px,3vw,56px) clamp(50px,6vw,90px) max(4vw,18px)}
