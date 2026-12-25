@@ -82,13 +82,21 @@ addEventListener('dragstart',e=>e.preventDefault());
 
 /* Detail pages */
 let homeY=0,homeHash='',nav=false;$('#nav').addEventListener('click',()=>nav=true);let prev=location.hash.slice(1);
-const open=p=>{const n=P[(P.indexOf(p)+1)%P.length];$('#pv').innerHTML=`<section class="top" style="background:${p.c}"><div class="label"><div><h1 class="g${p.n.length>12?' long':''}">${p.n}</h1><p class="tag">${p.s}</p></div><div><dl class="facts"><dt>Role</dt><dd>${p.role}</dd><dt>Result</dt><dd>${p.win}</dd><dt>Year</dt><dd>${p.year}</dd></dl><div class="links">${p.links.map((l,i)=>`<a class="btn"${i?' style="background:none;color:inherit;box-shadow:inset 0 0 0 1.5px"':''} href="${l[1]}">${l[0]}</a>`).join('')}</div></div></div></section>
+const open=p=>{const n=P[(P.indexOf(p)+1)%P.length];$('#pv').innerHTML=`<section class="top" style="background:${p.c}"><div class="label"><div><a class="up" href="#all">All works</a><h1 class="g${p.n.length>12?' long':''}">${p.n}</h1><p class="tag">${p.s}</p></div><div><dl class="facts"><dt>Role</dt><dd>${p.role}</dd><dt>Result</dt><dd>${p.win}</dd><dt>Year</dt><dd>${p.year}</dd></dl><div class="links">${p.links.map((l,i)=>`<a class="btn"${i?' style="background:none;color:inherit;box-shadow:inset 0 0 0 1.5px"':''} href="${l[1]}">${l[0]}</a>`).join('')}</div></div></div></section>
 <section class="steel"><div><h2 class="g">Built with</h2>${p.stack.map(s=>`<span class="mag drag">${ico(s)}${s}</span>`).join('')}</div></section>
 <section class="story"><div><h2 class="g">The problem</h2><p>${p.a}</p></div><div><h2 class="g">What we built</h2><p>${p.b}</p></div><div><h2 class="g">The result</h2><p>${p.r}</p></div></section>
 ${p.img.length?`<section class="shots"><div class="${p.phone?'ph':''}">${p.img.map(i=>shot(i,p)).join('')}</div></section>`:''}
 <a class="next" href="#${n.id}" style="background:${n.c};color:${n.t};text-decoration:none"><span class="g">Next, ${n.n}</span></a>`};
-const route=()=>{const h=location.hash.slice(1),p=P.find(p=>p.id===h),was=!$('#page').hidden;
- const go=()=>{if(p){if(!was){homeY=scrollY;homeHash=prev}open(p);$('#page').hidden=false;$('#home').hidden=true;scrollTo(0,0)}
+/* All works: one row per project, strongest first */
+const ORDER=['qerity','tiara','sparely','kaloka','excellera','agrivo','soluna','grain','jangkau','nestica','dust-bunny'];
+const SHOW={qerity:['q1','q3'],jangkau:['jk5','jk6'],nestica:['nestica0']};
+const art=p=>{const i=SHOW[p.id]||p.img.slice(0,1);return i.length?i.map(x=>`<img src="assets/site/img/${x}.webp" alt="">`).join(''):`<span class="dots" style="--b:${p.c}"><b class="g">${p.n}</b></span>`};
+const all=()=>{const L=ORDER.map(i=>P.find(p=>p.id===i));$('#pv').innerHTML=`<section id="index"><div class="list"><h1 class="g">All works</h1><ul>${L.map((p,i)=>`<li><a href="#${p.id}" data-i="${i}" style="--c:${p.c};--t:${p.t}"><span class="th${p.phone?' ph':''}">${art(p)}</span><b class="g">${p.n}</b><p>${p.s}<strong>${p.win}</strong></p><span class="ro">${p.role}<i>, </i><br>${p.year}</span></a></li>`).join('')}</ul></div><div class="wall" aria-hidden="true"><div>${L.map((p,i)=>`<figure class="${p.phone?'ph':''}${i?'':' on'}">${(p.phone||!p.img.length?[art(p)]:(p.id==='nestica'?['nestica0','nes4']:p.img.slice(0,2)).map(x=>`<img src="assets/site/img/${x}.webp" alt="">`)).map(x=>`<div class="print"><img class="mg" src="assets/site/tex/magnet.webp" alt="">${x}</div>`).join('')}</figure>`).join('')}</div></div></section>`;
+ const f=$$('#index figure'),pick=e=>{const a=e.target.closest('[data-i]');if(a)f.forEach((x,i)=>x.classList.toggle('on',i===+a.dataset.i))};$('#index ul').onpointerover=pick;$('#index ul').addEventListener('focusin',pick)};
+$$('.count').forEach(e=>e.textContent=P.length);
+let allY=0;
+const route=()=>{const h=location.hash.slice(1),p=h==='all'?{}:P.find(p=>p.id===h),was=!$('#page').hidden;
+ const go=()=>{if(p){if(!was){homeY=scrollY;homeHash=prev}else if(prev==='all')allY=scrollY;h==='all'?all():open(p);$('#page').hidden=false;$('#home').hidden=true;scrollTo(0,h==='all'&&was&&!nav?allY:0)}
   else{$('#page').hidden=true;$('#home').hidden=false;const t=h&&document.getElementById(h);if(was&&!nav&&h===homeHash)scrollTo(0,homeY);else if(t)t.scrollIntoView();paint()}prev=h;nav=false};
  (p||was)&&!still&&document.startViewTransition?document.startViewTransition(go):go()};
 addEventListener('hashchange',route);

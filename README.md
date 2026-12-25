@@ -30,6 +30,7 @@ npx serve
 ## Common edits
 
 - **Project text, links, or screenshots**: edit the `P` list in `js/site.js`. Each entry fills both the folder on the home page and its detail page (`/#id`).
+- **All works page** (`/#all`): the order is the `ORDER` list in `js/site.js`. New projects need an entry in `P` and their id in `ORDER`.
 - **Tech stack**: edit `STACK` in `js/site.js`. Logos come from `js/icons.js`.
 - **Work, education, and intro text**: edit `index.html`.
 - **Resume**: replace `assets/resume/Nazla-Azzahra-Resume.pdf` and the preview image `assets/site/img/resume.webp`.
