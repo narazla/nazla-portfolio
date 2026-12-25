@@ -50,7 +50,7 @@ const P=[
  a:'Students move rooms almost every year. Furniture is too bulky to carry, too useful to throw away, and too expensive to keep replacing.',
  b:'A web marketplace where students buy and sell furniture among themselves, with a seller dashboard, product pages, and reviews.',
  r:'A working Laravel application, from the first Figma screens to the database.'},
-{id:'dust-bunny',more:1,n:'Dust Bunny Unite!',c:'#aecfdc',t:'#4a1220',s:'Cleaning house, one hidden bunny at a time.',role:'UI/UX designer and prototyper',win:'Tested with 13 users',year:'2024',stack:['Figma'],img:['dust0','dust1','dust2','dust3b','dust4'],links:[['Play the prototype','https://www.figma.com/proto/p9PL2lZrqoNPNnwGISb4TX/DBU-?node-id=447-78&t=ulJ76lriTmY4MW3h-1&scaling=contain&content-scaling=fixed&starting-point-node-id=447%3A78&page-id=447%3A77']],
+{id:'dust-bunny',more:1,n:'Dust Bunny Unite!',c:'#aecfdc',t:'#4a1220',s:'Cleaning house, one hidden bunny at a time.',role:'UI/UX designer and prototyper',win:'Tested with 13 users',year:'2024',stack:['Figma'],img:['dust0','dust1','dust2b','dust3b','dust4'],links:[['Play the prototype','https://www.figma.com/proto/p9PL2lZrqoNPNnwGISb4TX/DBU-?node-id=447-78&t=ulJ76lriTmY4MW3h-1&scaling=contain&content-scaling=fixed&starting-point-node-id=447%3A78&page-id=447%3A77']],
  a:'Tidying up is a hard habit to teach. For children aged four and up, it usually feels like a chore.',
  b:'A game that turns cleaning into a treasure hunt. Players tidy four rooms with small tasks like wiping a window or scrubbing dishes, and each room hides a bunny to collect.',
  r:'A fully playable prototype in Figma. We tested it with 13 users and used their feedback to improve the guidance inside the game.'}];
